@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rose Day For Visishta 🌹</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #2b0000, #660033);
+}
+
+#intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #b3003c, #ff4d88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#intro h1 {
+    font-size: 42px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: white;
+    color: #b3003c;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#mainContent {
+    display: none;
+    padding-top: 10%;
+}
+
+.point {
+    font-size: 26px;
+    margin: 25px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+.point:nth-child(1) { animation-delay: 1s; }
+.point:nth-child(2) { animation-delay: 4s; }
+.point:nth-child(3) { animation-delay: 7s; }
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.petal {
+    position: absolute;
+    font-size: 24px;
+    animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+    from {transform: translateY(-10vh);}
+    to {transform: translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>🌹 A Special Rose Day Presentation 🌹</h1>
+    <h2>For The Most Beautiful Girl</h2>
+    <h2>Visishta Kori ❤️</h2>
+    <button onclick="startLove()">Open Your Roses</button>
+</div>
+
+<div id="mainContent">
+    <h1>Happy Rose Day, Visishta 🌹</h1>
+
+    <div class="point">
+        🌹 1. Like a rose, you bring color and beauty into my ordinary days.
+    </div>
+
+    <div class="point">
+        🌹 2. Like its fragrance, your presence changes my mood and makes everything feel magical.
+    </div>
+
+    <div class="point">
+        🌹 3. And just like I would protect a delicate rose from thorns… I promise to always protect your smile.
+    </div>
+
+    <h2 style="margin-top:40px;">Forever Yours,<br>Anurag ❤️</h2>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-background-112197.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startLove() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("bgMusic").play();
+    createPetals();
+}
+
+function createPetals() {
+    setInterval(function() {
+        var petal = document.createElement("div");
+        petal.classList.add("petal");
+        petal.innerHTML = "🌹";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 6000);
+    }, 400);
+}
+</script>
+
+</body>
+</html>
